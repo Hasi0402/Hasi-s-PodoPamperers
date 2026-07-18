@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasi's Podo Pamperers - Login & Signup</title>
+</head>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    font-family: 'Arial', serif;
+    background-color: #f8f8f8;
+    min-height: 100vh;
+    color: #333;
+    background: #f8f9fa;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    background-image: linear-gradient(135deg, #f5f5f5 25%, transparent 25%),
+                      linear-gradient(225deg, #f5f5f5 25%, transparent 25%),
+                      linear-gradient(45deg, #f5f5f5 25%, transparent 25%),
+                      linear-gradient(315deg, #f5f5f5 25%, #f8f9fa 25%);
+
+    background-size: 20px 20px;
+}
+
+header {
+    background-color:#ee4c83;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    }
+
+nav {
+    background-color: #301934;
+    overflow: hidden;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: lime;
+    text-decoration: none;
+    font-size: 1.2em;
+    padding: 10px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #e91e63;
+}
+
+
+.container {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 500px;
+    padding: 2rem;
+    margin: 2rem;
+}
+
+.form-wrapper {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+
+.form-wrapper.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h2 {
+    color: #2d3436;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+label {
+    color: #636e72;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+input, select {
+    padding: 0.8rem;
+    border: 2px solid #dfe6e9;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #e84393;
+    box-shadow: 0 0 0 3px rgba(232, 67, 147, 0.1);
+}
+
+.btn {
+    background: #e84393;
+    color: white;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.btn:hover {
+    background: #d0428b;
+    transform: translateY(-2px);
+}
+
+.toggle-form {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #636e72;
+}
+
+.toggle-form a {
+    color: #e84393;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.toggle-form a:hover {
+    color: #d0428b;
+}
+
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+</style>
+<header>
+        <b><h1>Hasi's PodoPamperers</h1></b>
+        <i><h5><b>Cuz Every Footprint Matters:)</b></i></h5>
+</header>
+ <nav>
+     <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="https://www.skechers.in/mens-landing.html">Men's Shoes</a></li>
+            <li><a href="https://www.skechers.in/women-landing.html">Women's Shoes</a></li>          
+            <li><a href="https://www.skechers.in/kids-landing.html">Kid's Shoes</a></li>
+            <li><a href="https://www.skechers.in/women/accessories">Accessories</a></li>  
+            <li><a href="https://www.skechers.in/sale">Sale</a></li>
+            <li><a href="">Contact</a></li>
+        </ul>
+    </nav>
+
+<body>
+<center>
+    <div class="container">
+        <div class="forms-container">
+            <!-- Login Form -->
+            <div class="form-wrapper active" id="login-form">
+                <h2>Welcome Back to Podo Pamperers</h2>
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required placeholder="Enter password">
+                    </div>
+                    <button type="submit" class="btn">Step In</button>
+                </form>
+                <p class="toggle-form">New to Podo Pamperers? <a href="#" onclick="showSignup()">Create Account</a></p>
+            </div>
+
+            <!-- Signup Form -->
+            <div class="form-wrapper" id="signup-form">
+                <h2>Join the Podo Pamperers Community</h2>
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required placeholder="password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" required placeholder="confirm your password">
+                    </div>
+                    <div class="form-group">
+                        <label for="shoe-size">Shoe Size(IND)</label>
+                        <select id="shoe-size" required>
+                            <option value="">Select size</option>
+                            <option>5</option>
+                            <option>6</option>
+                            <option>7</option>
+                            <option>8</option>
+                            <option>9</option>
+                            <option>10</option>
+                            <option>11</option>
+                            <option>12</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Take Your First Step</button>
+                </form>
+                <p class="toggle-form">Already have an account? <a href="#" onclick="showLogin()">Login Here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSignup() {
+            document.getElementById('login-form').classList.remove('active');
+            document.getElementById('signup-form').classList.add('active');
+        }
+
+        function showLogin() {
+            document.getElementById('signup-form').classList.remove('active');
+            document.getElementById('login-form').classList.add('active');
+        }
+    </script>
+</center>
+</body>
+</html>

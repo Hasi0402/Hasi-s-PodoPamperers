@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasi's PodoPamperers</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #ffd6e8;
+    background-image: radial-gradient(#fce4ec 2px, transparent 2px),
+                      radial-gradient(#fce4ec 2px, transparent 2px);
+    background-position: 0 0, 25px 25px;
+    background-size: 50px 50px;
+    min-height: 100vh;
+}
+
+.header {
+    width: 100%;
+    background: #ff4fa1;
+    color: white;
+    text-align: center;
+    padding: 18px 0;
+}
+
+nav {
+    background: #2a183a;
+    width: 100%;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    padding: 12px 0;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: #00ff0d;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+nav a:hover {
+    color: yellow;
+}
+
+.container {
+    width: 80%;
+    max-width: 850px;
+    margin: 30px auto 50px;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+}
+
+h2 {
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 18px;
+    font-size: 15px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.radio-group, .checkbox-group {
+    margin-left: 5px;
+    margin-top: 6px;
+}
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    background: #ff4fa1;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+footer {
+    text-align: center;
+    padding-bottom: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #6d1a36;
+}
+
+</style>
+</head>
+<body>
+    <header class="header">
+        <b><h1>Hasi's PodoPamperers</h1></b>
+        <i><h5>Cuz Every Footprint Matters:)</i></h5>
+    </header>
+
+ <nav>
+     <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="https://www.skechers.in/mens-landing.html">Men's Shoes</a></li>
+            <li><a href="https://www.skechers.in/women-landing.html">Women's Shoes</a></li>          
+            <li><a href="https://www.skechers.in/kids-landing.html">Kid's Shoes</a></li>
+            <li><a href="https://www.skechers.in/women/accessories">Accessories</a></li>  
+            <li><a href="https://www.skechers.in/sale">Sale</a></li>
+            <li><a href="">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <form class="shoe-form">
+            <h2>Custom Shoe Order Form</h2>
+            
+            <div class="form-group">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Enter Product name:</label>
+                <input type="text" id="product name" name="product name" placeholder="Enter Product name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Shoe Size:</label>
+                <div class="radio-group">
+                    <input type="radio" id="size6" name="size" value="6">
+                    <label for="size6">6</label>
+                    
+                    <input type="radio" id="size7" name="size" value="7">
+                    <label for="size7">7</label>
+                    
+                    <input type="radio" id="size8" name="size" value="8">
+                    <label for="size8">8</label>
+                    
+                    <input type="radio" id="size9" name="size" value="9">
+                    <label for="size9">9</label>
+                    
+                    <input type="radio" id="size10" name="size" value="10">
+                    <label for="size10">10</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Customization Options:</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="insole" name="insole">
+                    <label for="insole">Extra Cushioned Insole</label><br>
+                    
+                    <input type="checkbox" id="waterproof" name="waterproof">
+                    <label for="waterproof">Waterproof Treatment </label><br>
+                    
+                    <input type="checkbox" id="laces" name="laces">
+                    <label for="laces">Premium Leather Laces</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Special Instructions:</label>
+                <textarea id="message" name="message" rows="4" placeholder="Enter any special requirements..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="delivery">Preferred Delivery Date:</label>
+                <input type="date" id="delivery" name="delivery" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contact-method">Preferred Contact Method:</label>
+                <select id="contact-method" name="contact-method">
+                    <option value="email">Email</option>
+                    <option value="phone">Phone</option>
+                    <option value="sms">SMS</option>
+                </select>
+            </div>
+
+            <button type="submit"><b>Place Order</b></button>
+        </form>
+    </div>
+</body>
+</html>
